@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evan's Burgers FC | UNCW Intramural Soccer</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red:#cc0000; --red-dark:#990000; --gold:#f5c518;
+    --black:#0a0a0a; --dark:#111111; --mid:#1a1a1a;
+    --white:#f5f5f5; --grey:#888; --green:#22bb55;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--black);color:var(--white);font-family:'Barlow',sans-serif;overflow-x:hidden;}
+
+  /* NAV */
+  nav{position:fixed;top:0;width:100%;z-index:100;background:rgba(10,10,10,0.93);backdrop-filter:blur(14px);border-bottom:2px solid var(--red);display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:64px;}
+  .nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
+  .nav-logo img{height:44px;width:44px;object-fit:contain;filter:drop-shadow(0 0 6px rgba(204,0,0,0.6));}
+  .nav-logo span{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;color:var(--white);}
+  .nav-links{display:flex;gap:28px;list-style:none;}
+  .nav-links a{color:var(--grey);text-decoration:none;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:13px;letter-spacing:2px;text-transform:uppercase;transition:color 0.2s;}
+  .nav-links a:hover{color:var(--gold);}
+
+  /* HERO */
+  #hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;padding-top:64px;}
+  .hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(204,0,0,0.18) 0%,transparent 70%),linear-gradient(180deg,#0a0a0a 0%,#110000 50%,#0a0a0a 100%);}
+  .hero-stripes{position:absolute;inset:0;opacity:0.04;background:repeating-linear-gradient(-45deg,#cc0000,#cc0000 2px,transparent 2px,transparent 24px);}
+  .hero-content{position:relative;z-index:2;text-align:center;padding:40px 20px;}
+  .hero-badge{display:inline-block;background:var(--red);color:var(--white);font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;padding:4px 14px;border-radius:2px;margin-bottom:20px;animation:fadeUp 0.6s ease both;}
+  .hero-logo{width:240px;height:240px;object-fit:contain;filter:drop-shadow(0 0 60px rgba(204,0,0,0.5)) drop-shadow(0 0 20px rgba(245,197,24,0.3));animation:fadeUp 0.6s 0.1s ease both,pulse 3s 1s ease-in-out infinite;margin-bottom:24px;}
+  @keyframes pulse{0%,100%{filter:drop-shadow(0 0 60px rgba(204,0,0,0.5)) drop-shadow(0 0 20px rgba(245,197,24,0.3));}50%{filter:drop-shadow(0 0 90px rgba(204,0,0,0.8)) drop-shadow(0 0 30px rgba(245,197,24,0.5));}}
+  .hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(64px,12vw,120px);line-height:0.9;letter-spacing:4px;animation:fadeUp 0.6s 0.2s ease both;}
+  .hero-title .red{color:var(--red);}
+  .hero-title .gold{color:var(--gold);}
+  .hero-sub{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:600;letter-spacing:6px;color:var(--grey);text-transform:uppercase;margin-top:10px;animation:fadeUp 0.6s 0.3s ease both;}
+  .hero-record{display:inline-flex;margin-top:18px;border:1px solid rgba(255,255,255,0.12);border-radius:3px;overflow:hidden;animation:fadeUp 0.6s 0.35s ease both;}
+  .rec-item{padding:10px 22px;font-family:'Bebas Neue',sans-serif;font-size:28px;line-height:1;border-right:1px solid rgba(255,255,255,0.1);}
+  .rec-item:last-child{border-right:none;}
+  .rec-item small{display:block;font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:2px;font-weight:700;}
+  .rec-w{color:var(--green);}
+  .rec-l{color:var(--red);}
+  .hero-cta{display:flex;gap:16px;justify-content:center;margin-top:28px;animation:fadeUp 0.6s 0.4s ease both;}
+  .btn{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;letter-spacing:3px;text-transform:uppercase;text-decoration:none;padding:14px 32px;border-radius:3px;transition:all 0.2s;cursor:pointer;border:none;display:inline-block;}
+  .btn-primary{background:var(--red);color:var(--white);}
+  .btn-primary:hover{background:var(--red-dark);transform:translateY(-2px);box-shadow:0 8px 24px rgba(204,0,0,0.4);}
+  .btn-outline{background:transparent;color:var(--white);border:2px solid rgba(255,255,255,0.3);}
+  .btn-outline:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px);}
+  .scroll-indicator{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;animation:fadeUp 0.6s 0.8s ease both;}
+  .scroll-indicator span{font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:3px;color:var(--grey);text-transform:uppercase;}
+  .scroll-dot{width:6px;height:6px;border-radius:50%;background:var(--red);animation:bounce 1.4s ease-in-out infinite;}
+  @keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(6px);}}
+
+  /* TICKER */
+  .ticker{background:var(--red);padding:10px 0;overflow:hidden;white-space:nowrap;}
+  .ticker-inner{display:inline-block;animation:ticker 28s linear infinite;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:3px;text-transform:uppercase;}
+  .ticker-inner span{margin:0 40px;}
+  .ticker-inner .dot{color:var(--gold);}
+  @keyframes ticker{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+  /* STATS BAR */
+  #stats{background:var(--red);padding:0;display:flex;flex-wrap:wrap;}
+  .stat-item{flex:1;min-width:130px;padding:26px 20px;text-align:center;border-right:1px solid rgba(255,255,255,0.15);}
+  .stat-item:last-child{border-right:none;}
+  .stat-num{font-family:'Bebas Neue',sans-serif;font-size:48px;color:var(--white);line-height:1;display:block;}
+  .stat-label{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:600;letter-spacing:3px;color:rgba(255,255,255,0.7);text-transform:uppercase;margin-top:4px;display:block;}
+
+  /* SHARED */
+  section{padding:100px 40px;}
+  .section-label{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--red);margin-bottom:12px;}
+  .section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,6vw,72px);letter-spacing:2px;line-height:1;margin-bottom:20px;}
+  .section-title .gold{color:var(--gold);}
+  .divider{width:60px;height:3px;background:linear-gradient(90deg,var(--red),var(--gold));margin-bottom:40px;}
+
+  /* ABOUT */
+  #about{background:var(--dark);display:flex;gap:80px;align-items:center;flex-wrap:wrap;}
+  .about-text{flex:1;min-width:280px;}
+  .about-text p{color:rgba(245,245,245,0.7);line-height:1.8;font-size:16px;margin-bottom:20px;}
+  .about-image{flex:0 0 300px;position:relative;}
+  .about-image img{width:100%;border-radius:4px;filter:drop-shadow(0 0 40px rgba(204,0,0,0.35));}
+  .about-image::before{content:'';position:absolute;inset:-8px;border:2px solid var(--red);border-radius:6px;z-index:-1;opacity:0.5;}
+
+  /* MANAGEMENT */
+  #management{background:var(--black);}
+  .mgmt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px;}
+  .mgmt-card{background:var(--mid);padding:28px 22px;position:relative;overflow:hidden;transition:background 0.2s,transform 0.2s;}
+  .mgmt-card:hover{background:#1a0a0a;transform:translateY(-3px);}
+  .mgmt-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transition:transform 0.3s;}
+  .mgmt-card:hover::after{transform:scaleX(1);}
+  .mgmt-role{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:8px;}
+  .mgmt-name{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;}
+  .mgmt-height{font-size:13px;color:var(--grey);}
+  .mgmt-icon{position:absolute;top:14px;right:16px;font-size:28px;opacity:0.25;}
+
+  /* SQUAD */
+  #squad{background:var(--dark);}
+  .squad-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:2px;}
+  .player-card{background:var(--mid);padding:26px 20px;text-align:center;position:relative;overflow:hidden;transition:transform 0.2s,background 0.2s;}
+  .player-card:hover{background:#1f0000;transform:translateY(-4px);}
+  .player-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--red);transform:scaleX(0);transition:transform 0.3s;}
+  .player-card:hover::after{transform:scaleX(1);}
+  .player-number{font-family:'Bebas Neue',sans-serif;font-size:48px;color:var(--red);opacity:0.3;line-height:1;position:absolute;top:8px;right:12px;}
+  .player-avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--red),#550000);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--white);border:2px solid rgba(204,0,0,0.3);}
+  .player-name{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;letter-spacing:1px;text-transform:uppercase;margin-bottom:2px;}
+  .player-pos{font-size:12px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;font-family:'Barlow Condensed',sans-serif;font-weight:600;margin-bottom:2px;}
+  .player-height{font-size:12px;color:var(--grey);letter-spacing:1px;}
+  .captain-tag{display:inline-block;background:var(--gold);color:var(--black);font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:700;letter-spacing:2px;padding:2px 6px;border-radius:2px;text-transform:uppercase;margin-top:4px;}
+
+  /* PLAYER STATS */
+  #player-stats{background:var(--black);}
+  .stats-wrap{max-width:1000px;overflow-x:auto;}
+  .stats-table{width:100%;border-collapse:collapse;font-family:'Barlow Condensed',sans-serif;}
+  .stats-table th{background:var(--red);color:var(--white);font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;padding:14px 16px;text-align:center;white-space:nowrap;}
+  .stats-table th:first-child{text-align:left;}
+  .stats-table td{padding:14px 16px;text-align:center;font-size:16px;font-weight:600;border-bottom:1px solid rgba(255,255,255,0.05);}
+  .stats-table td:first-child{text-align:left;font-weight:700;font-size:15px;letter-spacing:1px;text-transform:uppercase;}
+  .stats-table tr:hover td{background:rgba(204,0,0,0.06);}
+  .stats-table .total-row td{background:var(--mid);color:var(--gold);font-family:'Bebas Neue',sans-serif;font-size:18px;border-top:2px solid var(--red);}
+  .s-hi{color:var(--gold);font-family:'Bebas Neue',sans-serif;font-size:20px;}
+  .s-zero{color:#333;}
+
+  /* SCHEDULE */
+  #schedule{background:var(--dark);}
+  .schedule-inner{max-width:860px;}
+  .match-row{display:flex;align-items:center;padding:18px 24px;background:var(--mid);margin-bottom:2px;border-left:3px solid transparent;transition:border-color 0.2s,background 0.2s;gap:20px;flex-wrap:wrap;}
+  .match-row:hover{background:#1a0a0a;}
+  .match-row.win{border-left-color:var(--green);}
+  .match-row.upcoming{border-left-color:var(--gold);}
+  .match-date{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;letter-spacing:1px;color:var(--grey);text-transform:uppercase;min-width:66px;}
+  .match-time{font-family:'Barlow Condensed',sans-serif;font-size:13px;color:var(--grey);min-width:58px;}
+  .match-teams{flex:1;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:18px;letter-spacing:1px;}
+  .match-teams .vs{color:var(--grey);font-size:13px;margin:0 6px;}
+  .match-venue{font-size:12px;color:#555;margin-top:2px;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;}
+  .match-score{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:2px;min-width:80px;text-align:center;}
+  .match-score.win{color:var(--green);}
+  .badge-upcoming{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;background:var(--gold);color:var(--black);padding:2px 8px;border-radius:2px;text-transform:uppercase;}
+  .match-mvp{font-size:11px;color:var(--gold);font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;text-transform:uppercase;margin-top:3px;}
+
+  /* MERCH */
+  #merch{background:var(--black);}
+  .merch-inner{max-width:1100px;margin:0 auto;}
+  .merch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px;margin-top:20px;}
+  .merch-card{background:var(--mid);border-radius:4px;overflow:hidden;transition:transform 0.25s,box-shadow 0.25s;}
+  .merch-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(204,0,0,0.25);}
+  .merch-img{width:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1a0000,#2a0000);position:relative;overflow:hidden;}
+  .merch-img::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(-45deg,rgba(204,0,0,0.04),rgba(204,0,0,0.04) 2px,transparent 2px,transparent 14px);}
+  .merch-img img{width:130px;height:130px;object-fit:contain;filter:drop-shadow(0 4px 20px rgba(204,0,0,0.5));position:relative;z-index:1;}
+  .merch-icon{font-size:72px;position:relative;z-index:1;}
+  .merch-body{padding:20px;}
+  .merch-name{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:18px;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;}
+  .merch-desc{font-size:13px;color:var(--grey);line-height:1.5;margin-bottom:14px;}
+  .merch-footer{display:flex;align-items:center;justify-content:space-between;}
+  .merch-price{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--gold);}
+  .btn-sm{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:8px 18px;background:var(--red);color:var(--white);border:none;border-radius:2px;cursor:pointer;transition:background 0.2s,transform 0.15s;}
+  .btn-sm:hover{background:var(--red-dark);transform:scale(1.05);}
+
+  /* FOOTER */
+  footer{background:#060606;border-top:2px solid var(--red);padding:60px 40px 32px;}
+  .footer-inner{max-width:1100px;margin:0 auto;display:flex;gap:60px;flex-wrap:wrap;margin-bottom:40px;}
+  .footer-brand{flex:0 0 240px;}
+  .footer-brand img{height:80px;object-fit:contain;filter:drop-shadow(0 0 12px rgba(204,0,0,0.4));margin-bottom:12px;}
+  .footer-brand p{font-size:13px;color:var(--grey);line-height:1.7;}
+  .footer-col h4{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--white);margin-bottom:16px;}
+  .footer-col ul{list-style:none;}
+  .footer-col ul li{margin-bottom:8px;}
+  .footer-col ul a{color:var(--grey);text-decoration:none;font-size:14px;transition:color 0.2s;}
+  .footer-col ul a:hover{color:var(--gold);}
+  .footer-bottom{border-top:1px solid #1a1a1a;padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:12px;color:#444;max-width:1100px;margin:0 auto;}
+  .footer-bottom span{color:var(--red);}
+
+  /* ANIMATIONS */
+  @keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+  .fade-up{opacity:0;transform:translateY(30px);transition:opacity 0.6s ease,transform 0.6s ease;}
+  .fade-up.visible{opacity:1;transform:translateY(0);}
+
+  @media(max-width:700px){
+    nav{padding:0 20px;}
+    .nav-links{display:none;}
+    section{padding:70px 20px;}
+    #about{gap:40px;}
+    .about-image{flex:1 1 100%;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="nav-logo">
+    <img src="ChatGPT_Image_Feb_25__2026__12_33_52_PM.png" alt="Crest" onerror="this.style.display='none'">
+    <span>Evan's Burgers FC</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">Club</a></li>
+    <li><a href="#management">Staff</a></li>
+    <li><a href="#squad">Squad</a></li>
+    <li><a href="#player-stats">Stats</a></li>
+    <li><a href="#schedule">Fixtures</a></li>
+    <li><a href="#merch">Merch</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-stripes"></div>
+  <div class="hero-content">
+    <div class="hero-badge">⚽ UNCW Intramural Soccer · Spring 2025</div>
+    <img src="ChatGPT_Image_Feb_25__2026__12_33_52_PM.png" alt="Crest" class="hero-logo" onerror="this.style.display='none'">
+    <div class="hero-title"><div class="red">Evan's</div><div>Burgers <span class="gold">FC</span></div></div>
+    <div class="hero-sub">Wilmington, North Carolina · UNCW</div>
+    <div class="hero-record">
+      <div class="rec-item rec-w"><small>W</small>1</div>
+      <div class="rec-item rec-l"><small>L</small>0</div>
+      <div class="rec-item" style="color:var(--gold)"><small>GF</small>12</div>
+      <div class="rec-item" style="color:var(--grey)"><small>GA</small>7</div>
+    </div>
+    <div class="hero-cta">
+      <a href="#squad" class="btn btn-primary">Meet The Squad</a>
+      <a href="#merch" class="btn btn-outline">Shop Merch</a>
+    </div>
+  </div>
+  <div class="scroll-indicator"><span>Scroll</span><div class="scroll-dot"></div></div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-inner">
+    <span>EVAN'S BURGERS FC</span><span class="dot">★</span>
+    <span>UNCW INTRAMURAL SOCCER</span><span class="dot">★</span>
+    <span>W 12–7 VS INTERNATIONAL BALLERS</span><span class="dot">★</span>
+    <span>RECORD: 1W 0L</span><span class="dot">★</span>
+    <span>GRILL HARD PLAY HARDER</span><span class="dot">★</span>
+    <span>LEONARD SRC · COURT 5</span><span class="dot">★</span>
+    <span>EVAN'S BURGERS FC</span><span class="dot">★</span>
+    <span>UNCW INTRAMURAL SOCCER</span><span class="dot">★</span>
+    <span>W 12–7 VS INTERNATIONAL BALLERS</span><span class="dot">★</span>
+    <span>RECORD: 1W 0L</span><span class="dot">★</span>
+    <span>GRILL HARD PLAY HARDER</span><span class="dot">★</span>
+    <span>LEONARD SRC · COURT 5</span><span class="dot">★</span>
+  </div>
+</div>
+
+<div id="stats">
+  <div class="stat-item"><span class="stat-num">1</span><span class="stat-label">Wins</span></div>
+  <div class="stat-item"><span class="stat-num">0</span><span class="stat-label">Losses</span></div>
+  <div class="stat-item"><span class="stat-num">12</span><span class="stat-label">Goals Scored</span></div>
+  <div class="stat-item"><span class="stat-num">7</span><span class="stat-label">Goals Conceded</span></div>
+  <div class="stat-item"><span class="stat-num">10</span><span class="stat-label">Total Assists</span></div>
+  <div class="stat-item"><span class="stat-num">5</span><span class="stat-label">Players</span></div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="fade-up">
+  <div class="about-text">
+    <div class="section-label">About The Club</div>
+    <h2 class="section-title">More Than Just <span class="gold">A Team</span></h2>
+    <div class="divider"></div>
+    <p>Evan's Burgers FC isn't just an intramural team — it's a culture. Born on the courts of UNCW and led by captain Evan "Burger" Dooley, we built something that goes way beyond pickup soccer. We show up every match with the energy of a professional side and the hunger of a burger fresh off the grill.</p>
+    <p>Under Manager Morris Germann and his staff, EBFC has quickly become one of the most recognizable names in UNCW intramural soccer. From our iconic crest to our matchday energy — this club means business. We're undefeated and we intend to stay that way.</p>
+    <p>We represent Wilmington, UNCW, and everything it means to compete with heart. We are Evan's Burgers FC.</p>
+    <a href="#squad" class="btn btn-primary" style="margin-top:10px;">Meet The Lads</a>
+  </div>
+  <div class="about-image">
+    <img src="ChatGPT_Image_Feb_25__2026__12_33_52_PM.png" alt="Club Crest" onerror="this.outerHTML='<div style=&quot;width:100%;height:300px;background:linear-gradient(135deg,#1a0000,#2a0000);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:100px&quot;>⚽</div>'">
+  </div>
+</section>
+
+<!-- MANAGEMENT -->
+<section id="management">
+  <div class="fade-up">
+    <div class="section-label">Coaching Staff</div>
+    <h2 class="section-title">Club <span class="gold">Management</span></h2>
+    <div class="divider"></div>
+    <div class="mgmt-grid">
+      <div class="mgmt-card">
+        <div class="mgmt-icon">🏆</div>
+        <div class="mgmt-role">Manager</div>
+        <div class="mgmt-name">Morris Germann</div>
+        <div class="mgmt-height">Head of Football Operations</div>
+      </div>
+      <div class="mgmt-card">
+        <div class="mgmt-icon">📋</div>
+        <div class="mgmt-role">Assistant Manager</div>
+        <div class="mgmt-name">Ava Nichols</div>
+        <div class="mgmt-height">5'10"</div>
+      </div>
+      <div class="mgmt-card">
+        <div class="mgmt-icon">⚙️</div>
+        <div class="mgmt-role">Asst. to the Asst. Manager</div>
+        <div class="mgmt-name">Kaitlyn Stone</div>
+        <div class="mgmt-height">5'4"</div>
+      </div>
+      <div class="mgmt-card">
+        <div class="mgmt-icon">⚽</div>
+        <div class="mgmt-role">Ball Boy</div>
+        <div class="mgmt-name">Amelie Ohlsson</div>
+        <div class="mgmt-height">5'10"</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SQUAD -->
+<section id="squad">
+  <div class="fade-up">
+    <div class="section-label">The Roster</div>
+    <h2 class="section-title">Our <span class="gold">Squad</span></h2>
+    <div class="divider"></div>
+    <div class="squad-grid">
+      <div class="player-card">
+        <div class="player-number">1</div>
+        <div class="player-avatar">DB</div>
+        <div class="player-name">Dylan Bender</div>
+        <div class="player-pos">Goalkeeper</div>
+        <div class="player-height">5'8"</div>
+      </div>
+      <div class="player-card">
+        <div class="player-number">2</div>
+        <div class="player-avatar">ED</div>
+        <div class="player-name">Evan "Burger" Dooley</div>
+        <div class="player-pos">Left Back</div>
+        <div class="player-height">5'9"</div>
+        <div><span class="captain-tag">Captain</span></div>
+      </div>
+      <div class="player-card">
+        <div class="player-number">3</div>
+        <div class="player-avatar">BR</div>
+        <div class="player-name">Banks Roberts</div>
+        <div class="player-pos">RB / MF</div>
+        <div class="player-height">5'9"</div>
+      </div>
+      <div class="player-card">
+        <div class="player-number">20</div>
+        <div class="player-avatar">NM</div>
+        <div class="player-name">Nash Miller</div>
+        <div class="player-pos">CAM / LW</div>
+        <div class="player-height">5'9"</div>
+      </div>
+      <div class="player-card">
+        <div class="player-number">22</div>
+        <div class="player-avatar">JP</div>
+        <div class="player-name">Jaden Parks</div>
+        <div class="player-pos">Striker</div>
+        <div class="player-height">6'3"</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLAYER STATS -->
+<section id="player-stats">
+  <div class="fade-up">
+    <div class="section-label">2025 Season</div>
+    <h2 class="section-title">Player <span class="gold">Stats</span></h2>
+    <div class="divider"></div>
+    <div class="stats-wrap">
+      <table class="stats-table">
+        <thead>
+          <tr>
+            <th>Player</th>
+            <th>GP</th>
+            <th>MVP</th>
+            <th>G/Game</th>
+            <th>Goals</th>
+            <th>AST/Game</th>
+            <th>Assists</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Dylan Matthew</td>
+            <td>1</td>
+            <td class="s-zero">0</td>
+            <td class="s-zero">0</td>
+            <td class="s-zero">0</td>
+            <td>1</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>Ashton James</td>
+            <td class="s-zero">0</td>
+            <td class="s-zero">0</td>
+            <td class="s-zero">0</td>
+            <td class="s-zero">0</td>
+            <td class="s-zero">0</td>
+            <td class="s-zero">0</td>
+          </tr>
+          <tr>
+            <td>Ryan Alexander</td>
+            <td>1</td>
+            <td class="s-zero">0</td>
+            <td class="s-zero">0</td>
+            <td class="s-zero">0</td>
+            <td class="s-zero">0</td>
+            <td class="s-zero">0</td>
+          </tr>
+          <tr>
+            <td>Evan Matthew</td>
+            <td>1</td>
+            <td class="s-zero">0</td>
+            <td class="s-hi">2</td>
+            <td class="s-hi">2</td>
+            <td>1</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>Banks John</td>
+            <td>1</td>
+            <td class="s-zero">0</td>
+            <td>1</td>
+            <td>1</td>
+            <td>1</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>Adam Zachary</td>
+            <td>1</td>
+            <td class="s-zero">0</td>
+            <td class="s-zero">0</td>
+            <td class="s-zero">0</td>
+            <td class="s-zero">0</td>
+            <td class="s-zero">0</td>
+          </tr>
+          <tr>
+            <td>Nash Scott</td>
+            <td>1</td>
+            <td class="s-zero">0</td>
+            <td class="s-hi">2</td>
+            <td class="s-hi">2</td>
+            <td class="s-hi">5</td>
+            <td class="s-hi">5</td>
+          </tr>
+          <tr>
+            <td>Jaden Derick</td>
+            <td>1</td>
+            <td class="s-zero">0</td>
+            <td style="color:#ff4444;font-family:'Bebas Neue',sans-serif;font-size:22px;">6</td>
+            <td style="color:#ff4444;font-family:'Bebas Neue',sans-serif;font-size:22px;">6</td>
+            <td class="s-hi">2</td>
+            <td class="s-hi">2</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr class="total-row">
+            <td>TEAM TOTAL</td>
+            <td>7</td>
+            <td>0</td>
+            <td>11</td>
+            <td>11</td>
+            <td>10</td>
+            <td>10</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section id="schedule">
+  <div class="schedule-inner fade-up">
+    <div class="section-label">Regular Season · Mar 19 – Apr 9</div>
+    <h2 class="section-title">Fixtures &amp; <span class="gold">Results</span></h2>
+    <div class="divider"></div>
+
+    <div class="match-row win">
+      <div class="match-date">Mar 24</div>
+      <div class="match-time"></div>
+      <div class="match-teams">
+        Evan's Burgers FC <span class="vs">vs</span> International Ballers
+        <div class="match-venue">Leonard SRC · Court 5</div>
+      </div>
+      <div>
+        <div class="match-score win">12 – 7</div>
+        <div class="match-mvp">⭐ Vote for MVP</div>
+      </div>
+    </div>
+
+    <div class="match-row upcoming">
+      <div class="match-date">Mar 31</div>
+      <div class="match-time">8:45 PM</div>
+      <div class="match-teams">
+        Evan's Burgers FC <span class="vs">vs</span> PDGA
+        <div class="match-venue">Leonard SRC · Court 5</div>
+      </div>
+      <div class="match-score"><span class="badge-upcoming">Upcoming</span></div>
+    </div>
+
+    <div class="match-row upcoming">
+      <div class="match-date">Apr 7</div>
+      <div class="match-time">8:45 PM</div>
+      <div class="match-teams">
+        Evan's Burgers FC <span class="vs">vs</span> The Neighbors FC
+        <div class="match-venue">Leonard SRC · Court 5</div>
+      </div>
+      <div class="match-score"><span class="badge-upcoming">Upcoming</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MERCH -->
+<section id="merch">
+  <div class="merch-inner">
+    <div class="section-label fade-up">Official Store</div>
+    <h2 class="section-title fade-up">Club <span class="gold">Merch</span></h2>
+    <div class="divider fade-up"></div>
+    <p style="color:var(--grey);margin-bottom:8px;font-size:14px;" class="fade-up">Rep the crest. All items feature our official club logo.</p>
+    <div class="merch-grid fade-up">
+      <div class="merch-card">
+        <div class="merch-img"><img src="ChatGPT_Image_Feb_25__2026__12_33_52_PM.png" alt="Jersey" onerror="this.outerHTML='<div class=merch-icon>👕</div>'"></div>
+        <div class="merch-body">
+          <div class="merch-name">Home Kit Jersey</div>
+          <div class="merch-desc">Black & red official matchday jersey with embroidered crest. Limited run.</div>
+          <div class="merch-footer"><div class="merch-price">$35</div><button class="btn-sm" onclick="addToCart('Home Kit Jersey',35)">Add to Cart</button></div>
+        </div>
+      </div>
+      <div class="merch-card">
+        <div class="merch-img"><img src="ChatGPT_Image_Feb_25__2026__12_33_52_PM.png" alt="Hoodie" onerror="this.outerHTML='<div class=merch-icon>🧥</div>'"></div>
+        <div class="merch-body">
+          <div class="merch-name">Club Hoodie</div>
+          <div class="merch-desc">Heavy-weight pullover hoodie with oversized crest on the back.</div>
+          <div class="merch-footer"><div class="merch-price">$45</div><button class="btn-sm" onclick="addToCart('Club Hoodie',45)">Add to Cart</button></div>
+        </div>
+      </div>
+      <div class="merch-card">
+        <div class="merch-img"><img src="ChatGPT_Image_Feb_25__2026__12_33_52_PM.png" alt="Cap" onerror="this.outerHTML='<div class=merch-icon>🧢</div>'"></div>
+        <div class="merch-body">
+          <div class="merch-name">Snapback Cap</div>
+          <div class="merch-desc">Black snapback with embroidered crest. One size fits all.</div>
+          <div class="merch-footer"><div class="merch-price">$22</div><button class="btn-sm" onclick="addToCart('Snapback Cap',22)">Add to Cart</button></div>
+        </div>
+      </div>
+      <div class="merch-card">
+        <div class="merch-img"><img src="ChatGPT_Image_Feb_25__2026__12_33_52_PM.png" alt="Tee" onerror="this.outerHTML='<div class=merch-icon>👕</div>'"></div>
+        <div class="merch-body">
+          <div class="merch-name">Crest Tee</div>
+          <div class="merch-desc">Relaxed fit black tee with large front crest graphic.</div>
+          <div class="merch-footer"><div class="merch-price">$25</div><button class="btn-sm" onclick="addToCart('Crest Tee',25)">Add to Cart</button></div>
+        </div>
+      </div>
+      <div class="merch-card">
+        <div class="merch-img"><img src="ChatGPT_Image_Feb_25__2026__12_33_52_PM.png" alt="Scarf" onerror="this.outerHTML='<div class=merch-icon>🧣</div>'"></div>
+        <div class="merch-body">
+          <div class="merch-name">Supporter Scarf</div>
+          <div class="merch-desc">Red & black knit scarf with "EVAN'S BURGERS FC" woven in gold lettering.</div>
+          <div class="merch-footer"><div class="merch-price">$18</div><button class="btn-sm" onclick="addToCart('Supporter Scarf',18)">Add to Cart</button></div>
+        </div>
+      </div>
+      <div class="merch-card">
+        <div class="merch-img"><img src="ChatGPT_Image_Feb_25__2026__12_33_52_PM.png" alt="Stickers" onerror="this.outerHTML='<div class=merch-icon>⭐</div>'"></div>
+        <div class="merch-body">
+          <div class="merch-name">Sticker Pack</div>
+          <div class="merch-desc">5 premium die-cut stickers: crest, wordmark, and matchday designs.</div>
+          <div class="merch-footer"><div class="merch-price">$8</div><button class="btn-sm" onclick="addToCart('Sticker Pack',8)">Add to Cart</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="cart-toast" style="position:fixed;bottom:30px;right:30px;background:var(--red);color:white;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;letter-spacing:2px;padding:14px 24px;border-radius:3px;transform:translateY(80px);opacity:0;transition:all 0.3s;z-index:999;text-transform:uppercase;"></div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="ChatGPT_Image_Feb_25__2026__12_33_52_PM.png" alt="Crest" onerror="this.style.display='none'">
+      <p>Evan's Burgers FC — proudly representing UNCW in Wilmington, North Carolina. Managed by Morris Germann. Grill hard, play harder.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Club</h4>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#management">Staff</a></li>
+        <li><a href="#squad">Squad</a></li>
+        <li><a href="#player-stats">Stats</a></li>
+        <li><a href="#schedule">Fixtures</a></li>
+        <li><a href="#merch">Merch</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Info</h4>
+      <ul>
+        <li><a href="#">UNCW Campus Rec</a></li>
+        <li><a href="#">Leonard SRC</a></li>
+        <li><a href="#">Join The Team</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Follow</h4>
+      <ul>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">TikTok</a></li>
+        <li><a href="#">Twitter / X</a></li>
+        <li><a href="#">GroupMe</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2025 <span>Evan's Burgers FC</span> · UNCW Intramural Soccer · Wilmington, NC</div>
+    <div>Built with ❤️ and 🍔</div>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  function addToCart(name, price) {
+    const t = document.getElementById('cart-toast');
+    t.textContent = name + ' — $' + price + ' ✓';
+    t.style.transform = 'translateY(0)';
+    t.style.opacity = '1';
+    setTimeout(() => { t.style.transform = 'translateY(80px)'; t.style.opacity = '0'; }, 2500);
+  }
+
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if(window.scrollY >= s.offsetTop - 100) current = s.getAttribute('id'); });
+    navLinks.forEach(a => { a.style.color = a.getAttribute('href') === '#' + current ? 'var(--gold)' : ''; });
+  });
+</script>
+</body>
+</html>
